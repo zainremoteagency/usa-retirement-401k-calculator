@@ -41,7 +41,7 @@ export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
     dimensionsLabel: '300 × 250 Medium Rectangle',
     minHeightPx: 250,
     maxWidthClass: 'max-w-[336px]',
-    htmlCode: '',
+    htmlCode: `<script type="text/javascript">atOptions = {'key' : '5473461eefde410b125dde4d83a63db5', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};</script><script type="text/javascript" src="//bauval.org/22/5473461eefde410b125dde4d83a63db5"></script>`,
   },
   sidebarGuide: {
     id: 'sidebarGuide',
