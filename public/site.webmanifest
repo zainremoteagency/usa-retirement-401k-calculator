@@ -1,0 +1,16 @@
+{
+  "name": "401k Calculator USA",
+  "short_name": "401k Calc USA",
+  "description": "Free USA 401(k) retirement savings calculator with employer match, 2025 IRS limits, and inflation-adjusted projections.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

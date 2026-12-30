@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace domain with your live Cloudflare Pages or custom domain
+Sitemap: https://401kcalculatorusa.com/sitemap.xml
