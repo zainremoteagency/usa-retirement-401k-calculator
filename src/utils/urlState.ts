@@ -71,7 +71,7 @@ export function buildShareUrl(inputs: CalculatorInputs): string {
   const base =
     typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}`
-      : 'https://401kcalculatorusa.com/';
+      : 'https://usa-retirement-401k-calculator.zainwebsites.workers.dev/';
   return `${base}?${params.toString()}`;
 }
 

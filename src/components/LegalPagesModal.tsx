@@ -122,7 +122,7 @@ export default function LegalPagesModal({ activePage, onClose, onSwitch }: Legal
                 <strong>Hypothetical Assumptions:</strong> Long-term projections assume steady annual returns, constant inflation, and uninterrupted payroll contributions. Real-world market returns fluctuate significantly, employer matching and vesting rules vary by plan, and federal/state tax brackets change over time.
               </p>
               <p>
-                <strong>IRS Contribution Limits:</strong> The 2025 IRS deferral and catch-up thresholds displayed are provided as a baseline reference. Always verify current-year IRS contribution limits at{' '}
+                <strong>IRS Contribution Limits:</strong> The 2026 IRS deferral and catch-up thresholds displayed are indexed annually for inflation. Always verify current-year IRS contribution limits at{' '}
                 <a
                   href="https://www.irs.gov"
                   target="_blank"
@@ -146,8 +146,8 @@ export default function LegalPagesModal({ activePage, onClose, onSwitch }: Legal
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 text-sm">
                   <p className="font-semibold">Message prepared locally</p>
                   <p className="mt-1 text-xs text-emerald-800">
-                    Because 401k Calculator USA runs as a 100% static privacy-first site with no backend server, you can also email us directly at{' '}
-                    <span className="font-semibold">support@401kcalculatorusa.com</span> (replace with your live contact address before deploying).
+                    401k Calculator USA runs as a 100% static privacy-first web app on{' '}
+                    <span className="font-semibold">usa-retirement-401k-calculator.zainwebsites.workers.dev</span> with no backend database or email collection.
                   </p>
                 </div>
               ) : (

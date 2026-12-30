@@ -169,7 +169,7 @@ export default function App() {
                 <span aria-hidden="true" className="text-slate-500">·</span>
                 <span>No Login Required</span>
                 <span aria-hidden="true" className="text-slate-500">·</span>
-                <span>2025 IRS Baseline Rules</span>
+                <span>2026 IRS Limits</span>
                 <span aria-hidden="true" className="text-slate-500">·</span>
                 <span>Roth &amp; Traditional Support</span>
               </div>

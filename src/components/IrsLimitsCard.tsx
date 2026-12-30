@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertTriangle, CheckCircle2, ExternalLink, Info } from 'lucide-react';
 import type { CalculatorInputs, IrsWarningStatus } from '../types/calculator';
-import { IRS_2025_LIMITS, formatCurrency } from '../utils/calculatorEngine';
+import { IRS_2026_LIMITS, formatCurrency } from '../utils/calculatorEngine';
 
 interface IrsLimitsCardProps {
   inputs: CalculatorInputs;
@@ -22,10 +22,10 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
         <div>
           <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
             <Info className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
-            <span>2025 IRS Contribution Limits (Baseline)</span>
+            <span>2026 IRS Contribution Limits</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Annual limits shown use 2025 IRS baseline rules.{' '}
+            IRS limits are indexed annually for inflation.{' '}
             <a
               href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contributions"
               target="_blank"
@@ -48,7 +48,7 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
           <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 leading-relaxed">
             <p className="font-semibold">
-              Warning: Projected Year 1 Contribution Exceeds 2025 IRS Baseline Cap
+              Warning: Projected Year 1 Contribution Exceeds 2026 IRS Limit
             </p>
             {irsStatus.exceedsEmployeeLimit && (
               <p>
@@ -56,7 +56,7 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
                 <span className="font-semibold tabular-nums">
                   {formatCurrency(irsStatus.year1EmployeeContribution)}
                 </span>{' '}
-                exceeds the 2025 age-{inputs.currentAge} employee limit of{' '}
+                exceeds the 2026 age-{inputs.currentAge} employee limit of{' '}
                 <span className="font-semibold tabular-nums">
                   {formatCurrency(irsStatus.currentAgeEmployeeLimit)}
                 </span>{' '}
@@ -73,7 +73,7 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
                 <span className="font-semibold tabular-nums">
                   {formatCurrency(irsStatus.year1TotalContribution)}
                 </span>{' '}
-                exceed the 2025 overall defined-contribution cap of{' '}
+                exceed the 2026 overall defined-contribution cap of{' '}
                 <span className="font-semibold tabular-nums">
                   {formatCurrency(irsStatus.currentAgeOverallLimit)}
                 </span>{' '}
@@ -90,7 +90,7 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
         <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-950 flex items-start gap-2.5">
           <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
-            <span className="font-semibold">Within 2025 IRS baseline limits:</span> Your Year 1 employee deferral (
+            <span className="font-semibold">Within 2026 IRS limits:</span> Your Year 1 employee deferral (
             <span className="font-semibold tabular-nums">
               {formatCurrency(irsStatus.year1EmployeeContribution)}
             </span>
@@ -108,25 +108,31 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
         <div className="rounded-lg bg-slate-50 px-3 py-2.5 border border-slate-100">
           <dt className="text-[11px] font-medium text-slate-500">Under Age 50</dt>
           <dd className="text-sm font-bold text-slate-900 tabular-nums mt-0.5">
-            {formatCurrency(IRS_2025_LIMITS.baseEmployeeDeferral)}
+            {formatCurrency(IRS_2026_LIMITS.baseEmployeeDeferral)}
           </dd>
         </div>
         <div className="rounded-lg bg-slate-50 px-3 py-2.5 border border-slate-100">
           <dt className="text-[11px] font-medium text-slate-500">Catch-Up (Age 50+)</dt>
           <dd className="text-sm font-bold text-slate-900 tabular-nums mt-0.5">
-            +{formatCurrency(IRS_2025_LIMITS.standardCatchUp50Plus)}
+            +{formatCurrency(IRS_2026_LIMITS.standardCatchUp50Plus)}
+            <span className="block text-[11px] font-normal text-slate-500">
+              {formatCurrency(IRS_2026_LIMITS.baseEmployeeDeferral + IRS_2026_LIMITS.standardCatchUp50Plus)} total
+            </span>
           </dd>
         </div>
         <div className="rounded-lg bg-slate-50 px-3 py-2.5 border border-slate-100">
           <dt className="text-[11px] font-medium text-slate-500">Ages 60–63 Catch-Up</dt>
           <dd className="text-sm font-bold text-slate-900 tabular-nums mt-0.5">
-            +{formatCurrency(IRS_2025_LIMITS.enhancedCatchUp60To63)}
+            +{formatCurrency(IRS_2026_LIMITS.enhancedCatchUp60To63)}
+            <span className="block text-[11px] font-normal text-slate-500">
+              {formatCurrency(IRS_2026_LIMITS.baseEmployeeDeferral + IRS_2026_LIMITS.enhancedCatchUp60To63)} total
+            </span>
           </dd>
         </div>
         <div className="rounded-lg bg-slate-50 px-3 py-2.5 border border-slate-100">
           <dt className="text-[11px] font-medium text-slate-500">Overall DC Cap</dt>
           <dd className="text-sm font-bold text-slate-900 tabular-nums mt-0.5">
-            {formatCurrency(IRS_2025_LIMITS.overallDefinedContribution)}
+            {formatCurrency(IRS_2026_LIMITS.overallDefinedContribution)}
           </dd>
         </div>
       </dl>
@@ -140,7 +146,7 @@ export function IrsLimitsCard({ inputs, irsStatus, onToggleCap }: IrsLimitsCardP
           className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600 cursor-pointer"
         />
         <span className="text-xs text-slate-600 leading-relaxed">
-          Cap projected annual deferrals at 2025 IRS baseline limits (automatically unlocks age 50+ and ages 60–63 catch-up limits as you age).
+          Cap projected annual deferrals at 2026 IRS limits (automatically unlocks age 50+ and ages 60–63 catch-up limits as you age).
         </span>
       </label>
     </section>

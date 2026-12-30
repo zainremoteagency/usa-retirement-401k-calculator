@@ -8,13 +8,13 @@ import type {
 } from '../types/calculator';
 
 /**
- * 2025 IRS Baseline Contribution Limits (labeled baseline — verify current IRS limits at irs.gov)
+ * 2026 IRS Contribution Limits (indexed annually for inflation — verify current IRS limits at irs.gov)
  */
-export const IRS_2025_LIMITS = {
-  baseEmployeeDeferral: 23500,
-  standardCatchUp50Plus: 7500,
+export const IRS_2026_LIMITS = {
+  baseEmployeeDeferral: 24500,
+  standardCatchUp50Plus: 8000,
   enhancedCatchUp60To63: 11250,
-  overallDefinedContribution: 70000,
+  overallDefinedContribution: 72000,
 } as const;
 
 export const DEFAULT_INPUTS: CalculatorInputs = {
@@ -66,14 +66,14 @@ export function getIrsLimitsForAge(age: number): {
 } {
   let catchUp = 0;
   if (age >= 60 && age <= 63) {
-    catchUp = IRS_2025_LIMITS.enhancedCatchUp60To63;
+    catchUp = IRS_2026_LIMITS.enhancedCatchUp60To63;
   } else if (age >= 50) {
-    catchUp = IRS_2025_LIMITS.standardCatchUp50Plus;
+    catchUp = IRS_2026_LIMITS.standardCatchUp50Plus;
   }
   return {
     catchUp,
-    employeeLimit: IRS_2025_LIMITS.baseEmployeeDeferral + catchUp,
-    overallLimit: IRS_2025_LIMITS.overallDefinedContribution + catchUp,
+    employeeLimit: IRS_2026_LIMITS.baseEmployeeDeferral + catchUp,
+    overallLimit: IRS_2026_LIMITS.overallDefinedContribution + catchUp,
   };
 }
 

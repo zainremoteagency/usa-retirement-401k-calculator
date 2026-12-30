@@ -9,9 +9,9 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'What is the 401(k) contribution limit for 2025?',
+    question: 'What is the 401(k) contribution limit for 2026?',
     answer:
-      'For 2025 (the baseline reference used in this calculator), the IRS employee elective deferral limit is $23,500. Workers age 50 and older can add a $7,500 catch-up contribution ($31,000 total), while workers aged 60 through 63 qualify for an enhanced $11,250 catch-up ($34,750 total) under SECURE 2.0. The overall combined employee-plus-employer cap is $70,000 before catch-up contributions. Always verify current IRS limits at irs.gov.',
+      'For 2026, the IRS employee elective deferral limit is $24,500. Workers age 50 and older can add an $8,000 catch-up contribution ($32,500 total), while workers aged 60 through 63 qualify for an enhanced $11,250 catch-up instead of the standard catch-up ($35,750 total) under SECURE 2.0. The overall combined employee-plus-employer cap is $72,000 before catch-up contributions. IRS limits are indexed annually for inflation—always verify current limits at irs.gov.',
   },
   {
     question: 'How does a 401(k) employer match work?',
@@ -34,9 +34,9 @@ const FAQ_ITEMS: FaqItem[] = [
       'The 4% rule is a widely used retirement withdrawal benchmark. It estimates that withdrawing 4% of your starting retirement portfolio in Year 1—and adjusting that dollar amount for inflation annually—has historically sustained a balanced portfolio over a 30-year retirement. Dividing 4% of your projected balance by 12 produces your estimated starting monthly income.',
   },
   {
-    question: 'Does my employer match count toward the $23,500 employee limit?',
+    question: 'Does my employer match count toward the $24,500 employee limit?',
     answer:
-      'No. Employer matching and profit-sharing contributions do not reduce your personal $23,500 elective deferral room. Instead, your deferrals plus all employer contributions combined must stay within the higher overall defined-contribution limit ($70,000 in the 2025 IRS baseline, plus eligible age 50+ catch-up contributions).',
+      'No. Employer matching and profit-sharing contributions do not reduce your personal $24,500 elective deferral room. Instead, your deferrals plus all employer contributions combined must stay within the higher overall defined-contribution limit ($72,000 for 2026, plus eligible age 50+ catch-up contributions, indexed annually by the IRS).',
   },
   {
     question: 'What happens to my 401(k) match if I change jobs?',

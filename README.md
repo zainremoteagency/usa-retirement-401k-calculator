@@ -6,7 +6,7 @@ Fast, privacy-first U.S. 401(k) retirement savings calculator built with React, 
 
 - **100% Client-Side Calculations**: Live updates on every keystroke/slider move; zero salary or balance data leaves the browser.
 - **Employer Match & Auto-Escalation**: Supports match % of contribution, match cap % of salary, annual salary growth, and annual contribution auto-escalation.
-- **2025 IRS Baseline Limits**: Checks age-based employee deferrals (`$23,500` base, `+$7,500` age 50+, `+$11,250` ages 60–63, `$70,000` overall DC cap) with a non-blocking warning and direct `irs.gov` verification link.
+- **2026 IRS Limits (Indexed Annually)**: Checks age-based employee deferrals (`$24,500` base, `+$8,000` age 50+ / `$32,500` total, `+$11,250` ages 60–63 / `$35,750` total, `$72,000` overall DC cap) with a non-blocking warning and direct `irs.gov` verification link.
 - **Roth vs. Traditional Toggle**: Plain-English tax explanation and Year 1 tax-deferral illustration.
 - **Custom SVG Visuals**: Interactive stacked Area/Bar growth chart with inflation-adjusted curve, Donut breakdown, Conservative/Base/Optimistic scenario cards, What-If contribution rate table (`3%–20%`), and collapsible Year-by-Year schedule.
 - **Shareable & Printable**: Query-parameter URL sync, Copy Summary, Share URL, and print/PDF stylesheet.
@@ -41,12 +41,12 @@ This repository includes `wrangler.jsonc` configured for Cloudflare Workers Stat
    - **Build output directory**: `dist`
    - **Node version** (if needed in Environment Variables): `NODE_VERSION = 20`
 
-### Update Canonical Domain URLs (Workers & Pages)
+### Live Site & Canonical Domain URLs
 
-Before or after connecting your custom domain, replace `https://401kcalculatorusa.com/` with your live domain in:
-- `index.html` (`<link rel="canonical">`, `og:url`, and JSON-LD URLs)
-- `public/sitemap.xml`
-- `public/robots.txt`
+Canonical URLs, Open Graph tags, JSON-LD schemas, `public/sitemap.xml`, and `public/robots.txt` are configured for the live Workers deployment:
+- `https://usa-retirement-401k-calculator.zainwebsites.workers.dev/`
+
+If you later attach a custom domain, update that URL in `index.html`, `public/sitemap.xml`, and `public/robots.txt`.
 
 ---
 
