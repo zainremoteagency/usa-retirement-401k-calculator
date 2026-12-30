@@ -1,6 +1,6 @@
 # 401k Calculator USA
 
-Fast, privacy-first U.S. 401(k) retirement savings calculator built with React, TypeScript, Vite, and Tailwind CSS. Designed for zero-backend static deployment on **GitHub + Cloudflare Pages**.
+Fast, privacy-first U.S. 401(k) retirement savings calculator built with React, TypeScript, Vite, and Tailwind CSS. Designed for zero-backend static deployment on **Cloudflare Workers (Static Assets)** or **Cloudflare Pages** via GitHub.
 
 ## Key Features
 
@@ -10,30 +10,43 @@ Fast, privacy-first U.S. 401(k) retirement savings calculator built with React, 
 - **Roth vs. Traditional Toggle**: Plain-English tax explanation and Year 1 tax-deferral illustration.
 - **Custom SVG Visuals**: Interactive stacked Area/Bar growth chart with inflation-adjusted curve, Donut breakdown, Conservative/Base/Optimistic scenario cards, What-If contribution rate table (`3%–20%`), and collapsible Year-by-Year schedule.
 - **Shareable & Printable**: Query-parameter URL sync, Copy Summary, Share URL, and print/PDF stylesheet.
-- **SEO & Cloudflare Ready**: Structured JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`), `public/robots.txt`, `public/sitemap.xml`, `public/_headers`, and system font stack.
+- **SEO & Cloudflare Ready**: Structured JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`), `public/robots.txt`, `public/sitemap.xml`, `public/_headers`, `wrangler.jsonc`, and system font stack.
 
 ---
 
-## Deploying to Cloudflare Pages via GitHub
+## Deploying to Cloudflare Workers (Recommended) or Pages
 
-1. **Push to GitHub**:
-   Create a repository on GitHub and push this project.
+### Option A: Cloudflare Workers (Static Assets via `wrangler.jsonc`)
 
-2. **Create a Cloudflare Pages Project**:
+This repository includes `wrangler.jsonc` configured for Cloudflare Workers Static Assets (`directory: "./dist"`, `not_found_handling: "single-page-application"`).
+
+1. **Cloudflare Dashboard Git Integration (Workers Builds)**:
+   - Go to **Workers & Pages → Create → Import a repository** and select your GitHub repo.
+   - **Build command**: `npm run build`
+   - **Deploy command**: `npx wrangler deploy`
+2. **CLI Deploy**:
+   ```bash
+   npm run build
+   npx wrangler deploy
+   ```
+
+### Option B: Cloudflare Pages via GitHub
+
+1. **Create a Cloudflare Pages Project**:
    - Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages → Create → Pages → Connect to Git**.
    - Select your GitHub repository.
-
-3. **Configure Build Settings**:
+2. **Configure Build Settings**:
    - **Framework preset**: `Vite` (or `None`)
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
    - **Node version** (if needed in Environment Variables): `NODE_VERSION = 20`
 
-4. **Update Canonical Domain URLs**:
-   Before or after connecting your custom domain, replace `https://401kcalculatorusa.com/` with your live domain in:
-   - `index.html` (`<link rel="canonical">`, `og:url`, and JSON-LD URLs)
-   - `public/sitemap.xml`
-   - `public/robots.txt`
+### Update Canonical Domain URLs (Workers & Pages)
+
+Before or after connecting your custom domain, replace `https://401kcalculatorusa.com/` with your live domain in:
+- `index.html` (`<link rel="canonical">`, `og:url`, and JSON-LD URLs)
+- `public/sitemap.xml`
+- `public/robots.txt`
 
 ---
 
