@@ -68,9 +68,7 @@ export default function App() {
           <a
             href="#top"
             className="text-lg font-bold tracking-tight text-[#0A1628] whitespace-nowrap shrink-0"
-          >
-            401k Calculator USA
-          </a>
+          ><img src="/favicon.svg" alt="401k Calculator USA logo" className="w-9 h-9 rounded-[10px] shadow-sm shrink-0" width={36} height={36} />401k Calculator USA</a>
 
           <nav
             aria-label="Primary navigation"
